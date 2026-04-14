@@ -1,0 +1,58 @@
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+ 
+.form-container{
+width:400px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+ 
+input,select{
+padding:6px;
+border:1px solid #ccc;
+border-radius:4px;
+}
+ 
+button{
+margin-top:5px;
+padding:8px;
+background:#2b6cb0;
+color:white;
+border:none;
+border-radius:4px;
+cursor:pointer;
+}
+ 
+button:hover{
+background:#1e4e8c;
+}
+ h3{
+text-align:center;  
+margin-left: 0%;
+ }
+table{
+width:70%;
+margin-left: 240px;
+margin-top:20px;
+border-collapse:collapse;
+}
+ 
+th{
+background:#1e3a5f;
+color:white;
+padding:8px;
+}
+ 
+td{
+padding:8px;
+text-align:center;
+}
+ .main-content{
+  margin-left:240px;
+  padding:20px; 
+   margin-top: 80px;
+}

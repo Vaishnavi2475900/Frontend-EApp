@@ -1,0 +1,10 @@
+.show {
+  display:contents;
+  /* Or use opacity: 0; pointer-events: none; for transitions */
+}
+body{
+    background-image: url('/assets/Eduimg.jpg') ;
+    background-color: rebeccapurple;
+}
+
+

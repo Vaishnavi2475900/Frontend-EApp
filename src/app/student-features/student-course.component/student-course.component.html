@@ -1,0 +1,19 @@
+<h2>Course List</h2>
+ 
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Credits</th>
+    <th>Status</th>
+  </tr>
+ 
+  <tr *ngFor="let c of courses">
+    <td>{{ c.courseID }}</td>
+    <td>{{ c.name }}</td>
+    <td>{{ c.description }}</td>
+    <td>{{ c.creditPoints }}</td>
+    <td>{{ c.status }}</td>
+  </tr>
+</table>

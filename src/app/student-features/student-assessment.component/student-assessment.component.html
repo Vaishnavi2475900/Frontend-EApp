@@ -1,0 +1,21 @@
+<h2>Student Assessments</h2>
+ 
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Course</th>
+    <th>Type</th>
+    <th>Max Marks</th>
+    <th>Due Date</th>
+    <th>Status</th>
+  </tr>
+ 
+  <tr *ngFor="let a of assessmentList">
+    <td>{{a.assessmentID}}</td>
+    <td>{{a.courseID}}</td>
+    <td>{{a.type}}</td>
+    <td>{{a.maxMarks}}</td>
+    <td>{{a.dueDate | date:'dd-MM-yyyy'}}</td>
+    <td>{{a.status}}</td>
+  </tr>
+</table>

@@ -1,0 +1,70 @@
+<app-sidebar></app-sidebar>
+<app-header></app-header>
+<div class="main-content">
+ 
+
+ <h2 >Course Management</h2>
+ <div class="form-container">
+<label>Program ID</label>
+<input type="number" [(ngModel)]="course.programID">
+ 
+<label>Course Name</label>
+<input type="text" [(ngModel)]="course.name">
+ 
+<label>Description</label>
+<input type="text" [(ngModel)]="course.description">
+ 
+<label>Credit Points</label>
+<input type="number" [(ngModel)]="course.creditPoints">
+ 
+<label>Status</label>
+<select [(ngModel)]="course.status">
+<option>Active</option>
+<option>Inactive</option>
+</select>
+ 
+<br><br>
+ 
+<button (click)="addCourse()">Add</button>
+<button (click)="updateCourse()">Update</button>
+ 
+</div>
+ 
+<hr>
+ 
+<h3>Course List</h3>
+ 
+<div class="table-container">
+    
+<table border="1">
+ 
+<tr>
+<th>ID</th>
+<th>Program</th>
+<th>Name</th>
+<th>Description</th>
+<th>Credits</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+ 
+<tr *ngFor="let c of courseList">
+ 
+<td>{{c.courseID}}</td>
+<td>{{c.programID}}</td>
+<td>{{c.name}}</td>
+<td>{{c.description}}</td>
+<td>{{c.creditPoints}}</td>
+<td>{{c.status}}</td>
+ 
+<td>
+<button (click)="editCourse(c)">Edit</button>
+<button (click)="deleteCourse(c.courseID)">Delete</button>
+</td>
+ 
+</tr>
+ 
+</table>
+</div>
+ 
+</div>

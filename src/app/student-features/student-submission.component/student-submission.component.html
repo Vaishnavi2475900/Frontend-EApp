@@ -1,0 +1,33 @@
+<h2>Submit Assignment</h2>
+ 
+<div class="form-container">
+  <input type="number" placeholder="Assessment ID" [(ngModel)]="newSubmission.assessmentID">
+  <input type="number" placeholder="Student ID" [(ngModel)]="newSubmission.studentID">
+  
+  <button (click)="submitAssignment()">Submit</button>
+</div>
+ 
+<hr>
+ 
+<h2>My Submissions</h2>
+ 
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Assessment</th>
+    <th>Student</th>
+    <th>Date</th>
+    <th>Score</th>
+    <th>Feedback</th>
+  </tr>
+ 
+  <tr *ngFor="let s of submissions">
+    <td>{{s.submissionID}}</td>
+    <td>{{s.assessmentID}}</td>
+    <td>{{s.studentID}}</td>
+    <td>{{s.submittedDate | date:'dd-MM-yyyy'}}</td>
+    <td>{{s.score}}</td>
+    <td>{{s.feedback}}</td>
+  </tr>
+</table>
+ 

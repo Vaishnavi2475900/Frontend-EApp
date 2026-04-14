@@ -1,0 +1,63 @@
+<app-sidebar></app-sidebar>
+<app-header></app-header>
+<div class="main-content">
+<h2>Program Management</h2>
+ 
+<div class="form-container">
+ 
+<label>Name</label>
+<input type="text" [(ngModel)]="program.name">
+ 
+<label>Description</label>
+<input type="text" [(ngModel)]="program.description">
+ 
+<label>Duration Weeks</label>
+<input type="text" [(ngModel)]="program.durationWeeks">
+ 
+<label>Status</label>
+<select [(ngModel)]="program.status">
+<option>Active</option>
+<option>Inactive</option>
+</select>
+ 
+<br><br>
+ 
+<button (click)="addProgram()">Add Program</button>
+<button (click)="updateProgram()">Update Program</button>
+ 
+</div>
+ 
+<hr>
+ 
+
+<h3 >Program List</h3>
+ 
+<table border="1">
+ 
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Description</th>
+<th>Duration</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+ 
+<tr *ngFor="let p of programList">
+ 
+<td>{{p.programID}}</td>
+<td>{{p.name}}</td>
+<td>{{p.description}}</td>
+<td>{{p.durationWeeks}}</td>
+<td>{{p.status}}</td>
+ 
+<td>
+<button (click)="editProgram(p)">Edit</button>
+<button (click)="deleteProgram(p.programID)">Delete</button>
+</td>
+ 
+</tr>
+ 
+</table>
+
+</div>

@@ -1,0 +1,65 @@
+<app-sidebar></app-sidebar>
+<app-header></app-header>
+<div class="main-content">
+ 
+
+ <h2>Module Management</h2>
+
+<div class="form-container">
+
+<label>Course ID</label>
+<input type="number" [(ngModel)]="module.courseID">
+ 
+<label>Module Name</label>
+<input type="text" [(ngModel)]="module.name">
+ 
+<label>Sequence Order</label>
+<input type="text" [(ngModel)]="module.sequenceOrder">
+ 
+<label>Learning Objective</label>
+<input type="text" [(ngModel)]="module.learningObjective">
+ 
+<br><br>
+ 
+<button (click)="addModule()">Add Module</button>
+<button (click)="updateModule()">Update Module</button>
+ 
+</div>
+<hr>
+ 
+
+ 
+
+
+
+<h3>Module List</h3>
+ 
+<table border="1">
+ 
+<tr>
+<th>ID</th>
+<th>Course</th>
+<th>Name</th>
+<th>Sequence</th>
+<th>Learning Objective</th>
+<th>Action</th>
+</tr>
+ 
+<tr *ngFor="let m of moduleList">
+ 
+<td>{{m.moduleID}}</td>
+<td>{{m.courseID}}</td>
+<td>{{m.name}}</td>
+<td>{{m.sequenceOrder}}</td>
+<td>{{m.learningObjective}}</td>
+ 
+<td>
+<button (click)="editModule(m)">Edit</button>
+</td>
+ 
+</tr>
+ 
+</table>
+ 
+
+</div>

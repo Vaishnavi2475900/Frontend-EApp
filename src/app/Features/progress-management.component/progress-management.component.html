@@ -1,0 +1,48 @@
+<app-sidebar></app-sidebar>
+<app-header></app-header>
+
+<div class="main-content">
+  <h2>Progress Management</h2>
+
+  <div class="form-container">
+    <label>Enrollment ID</label>
+    <input type="number" [(ngModel)]="progress.enrollmentID">
+
+    <label>Completion Percentage</label>
+    <input type="number" [(ngModel)]="progress.completionPercentage">
+
+    <label>LasUpdated</label>
+    <input type="date" [(ngModel)]="progress.lasUpdated">
+
+    <br><br>
+
+    <button (click)="addProgress()">Add Progress</button>
+    <button (click)="updateProgress()">Update Progress</button>
+  </div>
+
+  <hr>
+
+  <h3>Progress List</h3>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Enrollment ID</th>
+        <th>Completion %</th>
+        <th>LasUpdated</th>
+        
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of progressList">
+        <td>{{p.progressID}}</td>
+        <td>{{p.enrollmentID}}</td>
+        <td>{{p.completionPercentage}}%</td>
+        <td>{{p.lasUpdated | date}}</td>
+        
+      </tr>
+    </tbody>
+  </table>
+</div>

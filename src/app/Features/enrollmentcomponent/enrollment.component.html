@@ -1,0 +1,61 @@
+<app-sidebar></app-sidebar>
+<app-header></app-header>
+
+<div class="main-content">
+  <h2>Enrollment Management</h2>
+
+  <div class="form-container">
+
+    <label>Student ID</label>
+    <input type="number" [(ngModel)]="enrollment.studentID">
+
+    <label>Course ID</label>
+    <input type="number" [(ngModel)]="enrollment.courseID">
+
+    <label>Enrollment Date</label>
+    <input type="date" [(ngModel)]="enrollment.enrolledDate">
+
+    <label>Status</label>
+    <select [(ngModel)]="enrollment.status">
+      <option value="Active">Active</option>
+      <option value="Completed">Completed</option>
+      <option value="Dropped">Dropped</option>
+    </select>
+
+    <br><br>
+
+    <button (click)="submitForm()">Enroll Student</button>
+    
+  </div>
+
+  <hr>
+
+  <h3>Enrollment List</h3>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Student ID</th>
+        <th>Course ID</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let e of enrollments">
+        <td>{{e.enrollmentID}}</td>
+        <td>{{e.studentID}}</td>
+        <td>{{e.courseID}}</td>
+        <td>{{e.enrolledDate | date}}</td>
+        <td>{{e.status}}</td>
+        <td>
+          
+          <button (click)="deleteEnrollment(e.enrollmentID)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,60 @@
+<app-sidebar></app-sidebar>
+<app-header></app-header>
+
+<div class="main-content">
+  <h2>Submission Management</h2>
+
+  <div class="form-container">
+    <label>Submission ID</label>
+    <input type="number" [(ngModel)]="submission.submissionID" readonly>
+
+    <label>Assessment ID</label>
+    <input type="number" [(ngModel)]="submission.assessmentID">
+
+    <label>Student ID</label>
+    <input type="number" [(ngModel)]="submission.studentID">
+
+    <label>Score</label>
+    <input type="number" [(ngModel)]="submission.score">
+
+    <label>Feedback</label>
+    <input type="text" [(ngModel)]="submission.feedback">
+
+    <br><br>
+
+    <button (click)="addSubmission()">Add Submission</button>
+    <button (click)="updateSubmission()">Update Score</button>
+  </div>
+
+  <hr>
+
+  <h3>Submission List</h3>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Assessment</th>
+        <th>Student</th>
+        <th>Submitted Date</th>
+        <th>Score</th>
+        <th>Feedback</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let s of submissionList">
+        <td>{{s.submissionID}}</td>
+        <td>{{s.assessmentID}}</td>
+        <td>{{s.studentID}}</td>
+        <td>{{s.submittedDate | date}}</td>
+        <td>{{s.score}}</td>
+        <td>{{s.feedback}}</td>
+        <td>
+       <button (click)="editSubmission(s)">Edit</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,21 @@
+<header class="header">
+ 
+  <h2 class="header-title">EduApp Admin</h2>
+ 
+  <div class="admin-profile" (click)="toggleProfile()">
+    <span style="font-size:22px;">👤</span>
+    <span style="margin-left:6px;">Admin</span>
+ 
+    <div class="profile-dropdown" *ngIf="showProfile">
+      <h3>Admin Profile</h3>
+ 
+      <p><b>Name:</b> Admin</p>
+      <p><b>Email:</b> admin@eduapp.com</p>
+      <p><b>Role:</b> System Admin</p>
+ 
+      <button class="logout-btn">Logout</button>
+    </div>
+ 
+  </div>
+ 
+</header>

@@ -1,0 +1,70 @@
+<app-sidebar></app-sidebar>
+<app-header></app-header>
+<div class="main-content">
+  <h2>Content Management</h2>
+
+  <div class="form-container">
+    <label>Module ID</label>
+    <input type="number" [(ngModel)]="content.moduleID">
+
+    <label>Content Type</label>
+    <input type="text" [(ngModel)]="content.contentType">
+
+    <label>Title</label>
+    <input type="text" [(ngModel)]="content.title">
+
+    <label>Content URL</label>
+    <input type="text" [(ngModel)]="content.contentURI">
+
+    <label>Duration</label>
+    <input type="number" [(ngModel)]="content.duration">
+
+    <label>Status</label>
+    <select [(ngModel)]="content.status">
+      <option>Active</option>
+      <option>Inactive</option>
+    </select>
+
+    <br><br>
+
+    <button (click)="addContent()">Add Content</button>
+    <button (click)="updateContent()">Update Content</button>
+  </div>
+
+  <hr>
+
+  <h3>Content List</h3>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Module</th>
+        <th>Type</th>
+        <th>Title</th>
+        <th>URL</th>
+        <th>Duration</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let c of contents">
+        <td>{{c.contentID}}</td>
+        <td>{{c.moduleID}}</td>
+        <td>{{c.contentType}}</td>
+        <td>{{c.title}}</td>
+        <td>
+          <a [href]="c.contentURI" target="_blank">Open Content</a>
+        </td>
+        <td>{{c.duration}}</td>
+        <td>{{c.status}}</td>
+        <td>
+          
+          <button (click)="deleteContent(c.contentID)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

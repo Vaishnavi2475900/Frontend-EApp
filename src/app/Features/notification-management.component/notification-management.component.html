@@ -1,0 +1,67 @@
+<app-sidebar></app-sidebar>
+<app-header></app-header>
+
+<div class="main-content">
+  <h2>Notification Management</h2>
+
+  <div class="form-container">
+    <label>User ID</label>
+    <input type="number" [(ngModel)]="notification.userID">
+
+    <label>Message</label>
+    <input type="text" [(ngModel)]="notification.message">
+
+    <label>Category</label>
+    <input type="text" [(ngModel)]="notification.category">
+
+    <label>Status</label>
+    <select [(ngModel)]="notification.status">
+      <option>New</option>
+      <option>Sent</option>
+    </select>
+
+    <label>Date</label>
+    <input type="date" [(ngModel)]="notification.createDate">
+
+    <br><br>
+
+    <button (click)="addNotification()">Add Notification</button>
+    <button (click)="sendNotification()">Send Notification</button>
+  </div>
+
+  <hr>
+
+  <h3>Notification List</h3>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User ID</th>
+        <th>Message</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let n of notifications">
+        <td>{{n.notificationID}}</td>
+        <td>{{n.userID}}</td>
+        <td>{{n.message}}</td>
+        <td>{{n.category}}</td>
+        <td>{{n.status}}</td>
+        <td>{{n.createDate | date}}</td>
+        <td>
+          
+
+          <button (click)="deleteNotification(n)">Delete</button>
+
+          
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
